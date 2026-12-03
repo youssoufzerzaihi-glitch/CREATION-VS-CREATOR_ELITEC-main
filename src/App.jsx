@@ -335,14 +335,14 @@ function Registration() {
       <div className="registration-step-form-top"><div className="registration-progress" role="group" aria-label={r('progressLabel')}><span className="is-complete">01  {r('stepType')}</span><span className="registration-progress-line is-complete"/><span className="is-current" aria-current="step">02  {r('stepInfo')}</span></div><button className="registration-back" type="button" onClick={backToTypeSelection}>← {r('back')}</button></div>
       <div className="registration-form-heading"><span>{r('formStep')} / {registrationType === 'individual' ? r('solo') : r('teamPath')}</span><h3>{r('formHeading')}</h3><p>{r('formIntro')}</p></div>
       {registrationType === 'individual' ? <div className="registration-fields">
-        <label className="form-field category-field"><span>Category</span><select value={category} onChange={(e) => setCategory(e.target.value)}>{event.themes.map((theme) => <option key={theme} value={theme}>{theme}</option>)}</select></label>
+        <label className="form-field choice-field"><span>Category</span><select value={category} onChange={(e) => setCategory(e.target.value)}>{event.themes.map((theme) => <option key={theme} value={theme}>{theme}</option>)}</select></label>
         {formField('individual.fullName', r('fullName'), individual.fullName, (v) => updateIndividual('fullName', v), { autoComplete: 'name', placeholder: r('namePlaceholder') })}
         <div className="form-row">{formField('individual.email', r('email'), individual.email, (v) => updateIndividual('email', v), { type: 'email', autoComplete: 'email', placeholder: r('emailPlaceholder') })}{formField('individual.phone', r('phone'), individual.phone, (v) => updateIndividual('phone', v), { type: 'tel', autoComplete: 'tel', placeholder: r('phonePlaceholder') })}</div>
         {formField('individual.institution', r('institution'), individual.institution, (v) => updateIndividual('institution', v), { autoComplete: 'organization', placeholder: r('institutionPlaceholder') })}
         <div className="form-row">{formField('individual.fieldOfStudy', r('field'), individual.fieldOfStudy, (v) => updateIndividual('fieldOfStudy', v), { placeholder: r('fieldPlaceholder') })}{formField('individual.yearOfStudy', r('year'), individual.yearOfStudy, (v) => updateIndividual('yearOfStudy', v), { placeholder: r('yearPlaceholder') })}</div>
         <p className="registration-hint">{r('individualHint')}</p>
       </div> : <div className="registration-fields">
-        <label className="form-field category-field"><span>Category</span><select value={category} onChange={(e) => setCategory(e.target.value)}>{event.themes.map((theme) => <option key={theme} value={theme}>{theme}</option>)}</select></label>
+        <label className="form-field choice-field"><span>Category</span><select value={category} onChange={(e) => setCategory(e.target.value)}>{event.themes.map((theme) => <option key={theme} value={theme}>{theme}</option>)}</select></label>
         {formField('teamName', r('teamName'), teamName, (v) => { setTeamName(v); clearError('teamName'); }, { placeholder: r('teamPlaceholder') })}
         <fieldset className="team-leader-fields"><legend>{r('leader')}</legend>
           {formField('leader.fullName', r('fullName'), teamLeader.fullName, (v) => updateLeader('fullName', v), { autoComplete: 'name', placeholder: r('leaderName') })}
@@ -350,7 +350,7 @@ function Registration() {
         </fieldset>
         {formField('teamInstitution', r('institution'), teamInstitution, (v) => { setTeamInstitution(v); clearError('teamInstitution'); }, { autoComplete: 'organization', placeholder: r('institutionPlaceholder') })}
         <div className="team-members-heading"><div><strong>{r('otherMembers')}</strong><span>{r('teamRule')}</span></div><span>{members.length + 1} {r('total')}</span></div>
-        <label className="form-field team-size-field"><span>Team size</span><select value={members.length + 1} onChange={(e) => { const n = Number(e.target.value); setMembers(Array.from({ length: n - 1 }, () => emptyMember())); setErrors({}); setStatus('idle'); }}><option value={4}>4</option><option value={5}>5</option></select></label>
+        <label className="form-field choice-field"><span>Team size</span><select value={members.length + 1} onChange={(e) => { const n = Number(e.target.value); setMembers(Array.from({ length: n - 1 }, () => emptyMember())); setErrors({}); setStatus('idle'); }}><option value={4}>4</option><option value={5}>5</option></select></label>
         {members.map((member, index) => <label className="form-field team-member-name-field" key={index}><span>Member {index + 2} full name (optional)</span><input value={member.fullName} onChange={(e) => setMembers((current) => current.map((m, i) => i === index ? { ...m, fullName: e.target.value } : m))} autoComplete="name" placeholder="Member full name"/></label>)}
         {errors.members && <p className="field-error team-count-error" role="alert">{t(errors.members)}</p>}
       </div>}

@@ -755,3 +755,7 @@ html[dir="rtl"] .hero-slogan{text-align:right;border-left:0;border-right:2px sol
 .admin-edit-actions button,.admin-edit-members button,.admin-edit-member button{padding:8px 12px;border:1px solid var(--ink);background:transparent;cursor:pointer;font:9px var(--mono)}
 
 .admin-team-size{font:9px var(--mono);letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.choice-field{margin-bottom:17px}.choice-field>span{font:8px var(--mono);letter-spacing:.1em;color:#777974}
+.form-field select{background:transparent;border:0;border-bottom:1px solid #bbbdb6;border-radius:0;height:45px;padding:8px 1px;color:inherit;font-size:14px}
+.form-field select:focus{border-color:var(--blue);box-shadow:0 2px 0 var(--blue);outline:0}
+.form-field select option{color:var(--ink);background:var(--paper)}
