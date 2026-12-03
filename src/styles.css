@@ -759,3 +759,4 @@ html[dir="rtl"] .hero-slogan{text-align:right;border-left:0;border-right:2px sol
 .form-field select{background:transparent;border:0;border-bottom:1px solid #bbbdb6;border-radius:0;height:45px;padding:8px 1px;color:inherit;font-size:14px}
 .form-field select:focus{border-color:var(--blue);box-shadow:0 2px 0 var(--blue);outline:0}
 .form-field select option{color:var(--ink);background:var(--paper)}
+.admin-delete-button{margin-left:4px;color:#b12c19;border-color:#b12c19}

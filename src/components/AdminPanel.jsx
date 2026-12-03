@@ -142,6 +142,14 @@ export default function AdminPanel() {
 
   const cancelEdit = () => { setEditingId(null); setDraft(null); };
 
+  const deleteRow = async (row) => {
+    if (!window.confirm('Delete this registration? This cannot be undone.')) return;
+    setError('');
+    const { error } = await supabase.rpc('admin_delete_registration', { admin_password: adminPassword, registration_id: row.id });
+    if (error) setError(error.message);
+    else await load(adminPassword);
+  };
+
   const saveEdit = async () => {
     if (!draft) return;
     setSaving(true);
@@ -254,7 +262,7 @@ export default function AdminPanel() {
                 <td>{row.registration_type === 'team' ? <Person person={row.team_leader}/> : <span className="admin-muted"> </span>}</td>
                 <td><Members members={row.members}/></td>
                 <td>{[row.field_of_study, row.year_of_study].filter(Boolean).join(' / ')}</td>
-                <td><button type="button" className="admin-edit-button" onClick={() => startEdit(row)}>Edit</button></td>
+                <td><button type="button" className="admin-edit-button" onClick={() => startEdit(row)}>Edit</button> <button type="button" className="admin-edit-button admin-delete-button" onClick={() => deleteRow(row)}>Delete</button></td>
               </tr>)}
         </tbody>
       </table>
