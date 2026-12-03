@@ -232,6 +232,7 @@ function Registration() {
   const [teamLeader, setTeamLeader] = useState(emptyLeader);
   const [teamInstitution, setTeamInstitution] = useState('');
   const [members, setMembers] = useState([emptyMember(), emptyMember(), emptyMember()]);
+  const [category, setCategory] = useState(event.themes[0]);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [confirmedType, setConfirmedType] = useState(null);
@@ -281,7 +282,7 @@ function Registration() {
       return;
     }
     setStatus('loading');
-    const payload = buildRegistrationPayload(registrationType, individual, teamName, teamLeader, teamInstitution, members);
+    const payload = buildRegistrationPayload(registrationType, individual, teamName, teamLeader, teamInstitution, members, category);
     try {
       const result = await submitRegistration(payload);
       if (result?.ok !== true) throw new Error('The registration could not be confirmed as saved.');
@@ -334,12 +335,14 @@ function Registration() {
       <div className="registration-step-form-top"><div className="registration-progress" role="group" aria-label={r('progressLabel')}><span className="is-complete">01  {r('stepType')}</span><span className="registration-progress-line is-complete"/><span className="is-current" aria-current="step">02  {r('stepInfo')}</span></div><button className="registration-back" type="button" onClick={backToTypeSelection}>← {r('back')}</button></div>
       <div className="registration-form-heading"><span>{r('formStep')} / {registrationType === 'individual' ? r('solo') : r('teamPath')}</span><h3>{r('formHeading')}</h3><p>{r('formIntro')}</p></div>
       {registrationType === 'individual' ? <div className="registration-fields">
+        <label className="form-field category-field"><span>Category</span><select value={category} onChange={(e) => setCategory(e.target.value)}>{event.themes.map((theme) => <option key={theme} value={theme}>{theme}</option>)}</select></label>
         {formField('individual.fullName', r('fullName'), individual.fullName, (v) => updateIndividual('fullName', v), { autoComplete: 'name', placeholder: r('namePlaceholder') })}
         <div className="form-row">{formField('individual.email', r('email'), individual.email, (v) => updateIndividual('email', v), { type: 'email', autoComplete: 'email', placeholder: r('emailPlaceholder') })}{formField('individual.phone', r('phone'), individual.phone, (v) => updateIndividual('phone', v), { type: 'tel', autoComplete: 'tel', placeholder: r('phonePlaceholder') })}</div>
         {formField('individual.institution', r('institution'), individual.institution, (v) => updateIndividual('institution', v), { autoComplete: 'organization', placeholder: r('institutionPlaceholder') })}
         <div className="form-row">{formField('individual.fieldOfStudy', r('field'), individual.fieldOfStudy, (v) => updateIndividual('fieldOfStudy', v), { placeholder: r('fieldPlaceholder') })}{formField('individual.yearOfStudy', r('year'), individual.yearOfStudy, (v) => updateIndividual('yearOfStudy', v), { placeholder: r('yearPlaceholder') })}</div>
         <p className="registration-hint">{r('individualHint')}</p>
       </div> : <div className="registration-fields">
+        <label className="form-field category-field"><span>Category</span><select value={category} onChange={(e) => setCategory(e.target.value)}>{event.themes.map((theme) => <option key={theme} value={theme}>{theme}</option>)}</select></label>
         {formField('teamName', r('teamName'), teamName, (v) => { setTeamName(v); clearError('teamName'); }, { placeholder: r('teamPlaceholder') })}
         <fieldset className="team-leader-fields"><legend>{r('leader')}</legend>
           {formField('leader.fullName', r('fullName'), teamLeader.fullName, (v) => updateLeader('fullName', v), { autoComplete: 'name', placeholder: r('leaderName') })}

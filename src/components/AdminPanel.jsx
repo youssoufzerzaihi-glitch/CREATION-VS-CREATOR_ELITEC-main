@@ -15,7 +15,7 @@ function csvEscape(value) {
 const CSV_COLUMNS = [
   'id', 'created_at', 'registration_type',
   'full_name', 'email', 'phone', 'institution', 'field_of_study', 'year_of_study',
-  'team_name', 'team_leader', 'members'
+  'category', 'team_name', 'team_leader', 'members'
 ];
 
 // ---- readable rendering of people ----
@@ -62,6 +62,7 @@ function EditForm({ draft, setDraft, onSave, onCancel, saving }) {
 
   return <div className="admin-edit">
     <div className="admin-edit-grid">
+      <label className="admin-edit-field">Category<select value={draft.category || ''} onChange={(e) => setDraft({ ...draft, category: e.target.value })}><option value=""></option>{['Improvement', 'Problem Solving', 'Well-being'].map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
       {field('Full name', 'full_name')}
       {field('Email', 'email', { type: 'email' })}
       {field('Phone', 'phone')}
@@ -147,6 +148,7 @@ export default function AdminPanel() {
     setError('');
     const patch = {
       registration_type: draft.registration_type,
+      category: draft.category ?? '',
       full_name: draft.full_name ?? '',
       email: draft.email ?? '',
       phone: draft.phone ?? '',
@@ -232,7 +234,7 @@ export default function AdminPanel() {
       <table className="admin-table">
         <thead>
           <tr>
-            <th>Date</th><th>Type</th><th>Name</th><th>Email</th><th>Phone</th><th>Institution</th><th>Team</th><th>Leader</th><th>Members</th><th>Field / Year</th><th>Actions</th>
+            <th>Date</th><th>Type</th><th>Category</th><th>Name</th><th>Email</th><th>Phone</th><th>Institution</th><th>Team</th><th>Leader</th><th>Members</th><th>Field / Year</th><th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -242,6 +244,7 @@ export default function AdminPanel() {
               </td></tr>
             : <tr key={row.id}>
                 <td>{row.created_at ? new Date(row.created_at).toLocaleString() : ''}</td>
+                <td>{row.category || ''}</td>
                 <td><span className={`admin-type admin-type-${row.registration_type}`}>{row.registration_type}</span></td>
                 <td>{row.full_name}</td>
                 <td>{row.email}</td>

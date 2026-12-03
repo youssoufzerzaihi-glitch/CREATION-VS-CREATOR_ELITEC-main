@@ -26,11 +26,12 @@ export function validateTeamRegistration(teamName, teamLeader, institution, memb
   return errors;
 }
 
-export function buildRegistrationPayload(registrationType, individual, teamName, teamLeader, institution, members) {
-  if (registrationType === 'individual') return { registrationType, ...individual };
+export function buildRegistrationPayload(registrationType, individual, teamName, teamLeader, institution, members, category = '') {
+  if (registrationType === 'individual') return { registrationType, ...individual, ...(category ? { category } : {}) };
   if (registrationType === 'team') {
     return {
       registrationType,
+      ...(category ? { category } : {}),
       teamName: teamName.trim(),
       teamLeader: { ...teamLeader },
       institution: institution.trim(),

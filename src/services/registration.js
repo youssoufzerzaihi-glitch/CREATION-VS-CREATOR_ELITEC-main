@@ -21,6 +21,7 @@ export async function submitRegistration(payload) {
   const row = payload.registrationType === 'individual'
     ? {
         registration_type: 'individual',
+        category: payload.category ?? '',
         full_name: payload.fullName ?? '',
         email: payload.email ?? '',
         phone: payload.phone ?? '',
@@ -31,6 +32,7 @@ export async function submitRegistration(payload) {
       }
     : {
         registration_type: 'team',
+        category: payload.category ?? '',
         full_name: payload.teamLeader?.fullName ?? '',
         email: payload.teamLeader?.email ?? '',
         phone: payload.teamLeader?.phone ?? '',
