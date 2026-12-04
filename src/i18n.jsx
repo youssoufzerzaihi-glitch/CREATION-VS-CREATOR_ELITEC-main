@@ -34,7 +34,7 @@ export const translations = {
       failed: 'We couldn’t confirm that your registration was saved. The registration service may not be connected yet. Please try again later.',
       confirmationLabel: 'CREATOR VS CREATION / CONFIRMATION', confirmationHeading: 'YOU’RE REGISTERED.', confirmationReceived: 'Your registration has been successfully received.', individualConfirmation: 'Our team will help you find your teammates. Stay tuned for updates.', teamConfirmation: 'Your team registration has been received. We look forward to seeing your creation.', home: 'RETURN TO HOMEPAGE'
     },
-    validation: { fullName: 'Enter the participant’s full name.', email: 'Enter a valid email address.', phone: 'Enter a valid phone number.', field: 'Enter your field of study.', year: 'Enter your year of study.', institution: 'Enter your university or school.', teamName: 'Enter a team name.', teamSize: 'A team must have 4–5 participants, including the leader.' },
+    validation: { fullName: 'Enter the participant’s full name.', email: 'Enter a valid email address.', phone: 'Enter a valid phone number.', field: 'Enter your field of study.', year: 'Enter your year of study.', institution: 'Enter your university or school.', category: 'Choose a category.', teamName: 'Enter a team name.', teamSize: 'A team must have 4–5 participants, including the leader.' },
     footer: { statement: 'Ideas deserve\na stage.', find: 'FIND US', instagram: 'ELITEC on Instagram', linkedin: 'ELITEC on LinkedIn', copyright: '© 2026 ELITEC · ELITE ENGINEERS CLUB', back: 'BACK TO TOP ↑', made: 'MADE FOR MAKERS', contact: 'Contact details coming soon' }
   },
   fr: {
@@ -69,7 +69,7 @@ export const translations = {
       failed: 'Nous n’avons pas pu confirmer l’enregistrement de votre inscription. Le service d’inscription n’est peut-être pas encore connecté. Veuillez réessayer plus tard.',
       confirmationLabel: 'CREATOR VS CREATION / CONFIRMATION', confirmationHeading: 'INSCRIPTION REÇUE.', confirmationReceived: 'Votre inscription a bien été reçue.', individualConfirmation: 'Notre équipe vous aidera à trouver vos coéquipiers. Restez à l’écoute.', teamConfirmation: 'L’inscription de votre équipe a bien été reçue. Nous avons hâte de découvrir votre création.', home: 'RETOUR À L’ACCUEIL'
     },
-    validation: { fullName: 'Saisissez le nom complet du participant.', email: 'Saisissez une adresse e-mail valide.', phone: 'Saisissez un numéro de téléphone valide.', field: 'Saisissez votre domaine d’études.', year: 'Saisissez votre année d’études.', institution: 'Saisissez le nom de votre université ou établissement.', teamName: 'Saisissez le nom de votre équipe.', teamSize: 'Une équipe doit compter 4 à 5 personnes, responsable compris.' },
+    validation: { fullName: 'Saisissez le nom complet du participant.', email: 'Saisissez une adresse e-mail valide.', phone: 'Saisissez un numéro de téléphone valide.', field: 'Saisissez votre domaine d’études.', year: 'Saisissez votre année d’études.', institution: 'Saisissez le nom de votre université ou établissement.', category: 'Choisissez une catégorie.', teamName: 'Saisissez le nom de votre équipe.', teamSize: 'Une équipe doit compter 4 à 5 personnes, responsable compris.' },
     footer: { statement: 'Les idées méritent\nune scène.', find: 'RETROUVEZ-NOUS', instagram: 'ELITEC sur Instagram', linkedin: 'ELITEC sur LinkedIn', copyright: '© 2026 ELITEC · ELITE ENGINEERS CLUB', back: 'HAUT DE PAGE ↑', made: 'FAIT POUR LES CRÉATEURS', contact: 'Coordonnées à venir' }
   },
   ar: {
@@ -104,7 +104,7 @@ export const translations = {
       failed: 'تعذّر تأكيد حفظ تسجيلك. قد لا تكون خدمة التسجيل متصلة بعد. يرجى المحاولة لاحقاً.',
       confirmationLabel: 'CREATOR VS CREATION / تأكيد التسجيل', confirmationHeading: 'تم تسجيلك.', confirmationReceived: 'تم استلام تسجيلك بنجاح.', individualConfirmation: 'سيساعدك فريقنا في العثور على زملائك. ترقّب التحديثات.', teamConfirmation: 'تم استلام تسجيل فريقك. نتطلع إلى مشاهدة ابتكاركم.', home: 'العودة إلى الصفحة الرئيسية'
     },
-    validation: { fullName: 'أدخل الاسم الكامل للمشارك.', email: 'أدخل بريداً إلكترونياً صالحاً.', phone: 'أدخل رقم هاتف صالحاً.', field: 'أدخل تخصصك الدراسي.', year: 'أدخل سنتك الدراسية.', institution: 'أدخل اسم جامعتك أو مدرستك.', teamName: 'أدخل اسم الفريق.', teamSize: 'يجب أن يتكوّن الفريق من 4 إلى 5 مشاركين، بمن فيهم القائد.' },
+    validation: { fullName: 'أدخل الاسم الكامل للمشارك.', email: 'أدخل بريداً إلكترونياً صالحاً.', phone: 'أدخل رقم هاتف صالحاً.', field: 'أدخل تخصصك الدراسي.', year: 'أدخل سنتك الدراسية.', institution: 'أدخل اسم جامعتك أو مدرستك.', category: 'اختر فئة.', teamName: 'أدخل اسم الفريق.', teamSize: 'يجب أن يتكوّن الفريق من 4 إلى 5 مشاركين، بمن فيهم القائد.' },
     footer: { statement: 'الأفكار تستحق\nمنصةً لها.', find: 'تابعنا', instagram: 'ELITEC على Instagram', linkedin: 'ELITEC على LinkedIn', copyright: '© 2026 ELITEC · نادي النخبة للمهندسين', back: 'العودة إلى الأعلى ↑', made: 'صُنع للمبدعين', contact: 'تفاصيل التواصل قريباً' }
   }
 };
